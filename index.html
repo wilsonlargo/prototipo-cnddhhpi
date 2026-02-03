@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototipo | Comisión Nacional de DDHH de los Pueblos Indígenas</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+
+<body>
+<div class="d-flex flex-lg-row flex-column" style="min-height:100vh;">
+
+  <aside class="sidebar p-3">
+    <div class="mb-3 brand-mark">
+      <img src="assets/logo.png" alt="Logo Comisión DDHH">
+      <div class="brand-title">
+        <div class="t1">Comisión de DDHH</div>
+        <div class="t2 text-muted2">Pueblos Indígenas · Prototipo</div>
+      </div>
+    </div>
+
+    <nav class="nav nav-pills flex-column gap-1">
+      <a class="nav-link active" href="index.html"><i class="bi bi-house me-2"></i>Inicio</a>
+
+            <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Tablero de control</a>
+      <a class="nav-link" href="acciones_urgentes.html">
+        <i class="bi bi-lightning-charge me-2"></i>Acciones urgentes
+      </a>
+
+      <a class="nav-link" href="acuerdos.html">
+        <i class="bi bi-journal-check me-2"></i>Seguimiento a acuerdos
+      </a>
+
+      <a class="nav-link" href="documental.html">
+        <i class="bi bi-archive me-2"></i>Módulo documental
+      </a>
+
+      <a class="nav-link" href="territorializacion.html">
+        <i class="bi bi-geo-alt me-2"></i>Territorialización (SIG)
+      </a>
+    </nav>
+
+    <div class="mt-4 p-3 rounded-4" style="border: 1px dashed var(--border);">
+      <div class="small text-muted2">
+        <div class="fw-semibold text-white mb-1">Demo local</div>
+        Los formularios guardan datos en <b>localStorage</b> (solo en este navegador).
+        <div class="mt-2">
+          <button class="btn btn-outline-light btn-sm" id="btnLimpiarTodo">
+            <i class="bi bi-trash me-1"></i>Limpiar datos demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-grow-1">
+    <div class="topbar px-3 py-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <span class="badge badge-soft rounded-pill px-3 py-2">
+            <i class="bi bi-shield-check me-1"></i>Inicio
+          </span>
+          <span class="text-muted2 ms-2">Plataforma prototipo</span>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary" href="acciones_urgentes.html"><i class="bi bi-lightning-charge me-1"></i>Ir a Acciones urgentes</a>
+          <a class="btn btn-outline-light" href="acuerdos.html"><i class="bi bi-journal-check me-1"></i>Ir a Acuerdos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid p-3 p-lg-4">
+      <div class="row g-3">
+        <div class="col-12 col-lg-4">
+          <div class="card p-3 p-lg-4">
+            <div class="text-muted2 small">Módulos incluidos</div>
+            <div class="h4 mb-0">4 módulos</div>
+            <hr class="hr-soft">
+            <ul class="text-muted2 mb-0">
+              <li>Acciones urgentes</li>
+              <li>Seguimiento a acuerdos</li>
+              <li>Módulo documental (biblioteca)</li>
+              <li>Territorialización (SIG + gráficos)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-8">
+          <div class="card p-3 p-lg-4">
+            <div class="h5 mb-1">Guion rápido para la demostración</div>
+            <div class="text-muted2">Sugerencia de recorrido</div>
+            <hr class="hr-soft">
+            <ol class="text-muted2 mb-0">
+              <li>Entrar a <b>Acciones urgentes</b>, cargar demo y ver indicador temporal (días a vencimiento).</li>
+              <li>Entrar a <b>Acuerdos</b>, cargar demo y revisar % de cumplimiento / técnico / financiero.</li>
+              <li>Ir a <b>Documental</b>, cargar demo y filtrar por categoría/tags/referencias cruzadas.</li>
+              <li>Abrir <b>Territorialización</b> para presentar el componente SIG (placeholder listo para Leaflet/GeoJSON).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  document.getElementById("btnLimpiarTodo").addEventListener("click", ()=>{
+    ["urgencias","acuerdos","docs"].forEach(k=>localStorage.removeItem(k));
+    showToast("🧹 Datos demo eliminados", "info");
+  });
+</script>
+</body>
+</html>

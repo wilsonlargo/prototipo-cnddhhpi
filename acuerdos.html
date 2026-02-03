@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acuerdos | Prototipo</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="d-flex flex-lg-row flex-column" style="min-height:100vh;">
+  <aside class="sidebar p-3">
+    <div class="mb-3 brand-mark">
+      <img src="assets/logo.png" alt="Logo Comisión DDHH">
+      <div class="brand-title">
+        <div class="t1">Comisión de DDHH</div>
+        <div class="t2 text-muted2">Pueblos Indígenas · Prototipo</div>
+      </div>
+    </div>
+    <nav class="nav nav-pills flex-column gap-1">
+      <a class="nav-link" href="index.html"><i class="bi bi-house me-2"></i>Inicio</a>
+            <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Tablero de control</a>
+      <a class="nav-link" href="acciones_urgentes.html"><i class="bi bi-lightning-charge me-2"></i>Acciones urgentes</a>
+      <a class="nav-link active" href="acuerdos.html"><i class="bi bi-journal-check me-2"></i>Seguimiento a acuerdos</a>
+      <a class="nav-link" href="documental.html"><i class="bi bi-archive me-2"></i>Módulo documental</a>
+      <a class="nav-link" href="territorializacion.html"><i class="bi bi-geo-alt me-2"></i>Territorialización (SIG)</a>
+    </nav>
+  </aside>
+
+  <main class="flex-grow-1">
+    <div class="topbar px-3 py-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <span class="badge badge-soft rounded-pill px-3 py-2"><i class="bi bi-journal-check me-1"></i>Acuerdos</span>
+          <span class="text-muted2 ms-2">Cumplimiento + avance técnico y financiero</span>
+        </div>
+        <button class="btn btn-primary" id="btnDemoAc"><i class="bi bi-database me-1"></i>Cargar demo</button>
+      </div>
+    </div>
+
+    <div class="container-fluid p-3 p-lg-4">
+      <div class="row g-3">
+        <div class="col-12 col-lg-5">
+          <div class="card p-3 p-lg-4">
+            <div class="h5 mb-0">Registrar acuerdo (demo)</div>
+            <div class="text-muted2">Metas + responsables + indicadores</div>
+            <hr class="hr-soft">
+
+            <form id="formAc">
+              <div class="mb-2">
+                <label class="form-label text-muted2">Título del acuerdo</label>
+                <input class="form-control" id="a_titulo" required placeholder="Ej: Plan de trabajo para territorialización SIG">
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label text-muted2">Descripción / compromiso</label>
+                <textarea class="form-control" id="a_desc" rows="3" placeholder="Qué se acordó, alcance, responsables..."></textarea>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label text-muted2">Fecha de acuerdo</label>
+                  <input type="date" class="form-control" id="a_fecha" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label text-muted2">Fecha meta</label>
+                  <input type="date" class="form-control" id="a_meta" required>
+                </div>
+              </div>
+
+              <div class="row g-2 mt-0">
+                <div class="col-6">
+                  <label class="form-label text-muted2">Responsable</label>
+                  <input class="form-control" id="a_resp" placeholder="Equipo / entidad">
+                </div>
+                <div class="col-6">
+                  <label class="form-label text-muted2">Estado</label>
+                  <select class="form-select" id="a_estado">
+                    <option>Planeado</option>
+                    <option>En ejecución</option>
+                    <option>En riesgo</option>
+                    <option>Cumplido</option>
+                  </select>
+                </div>
+              </div>
+
+              <hr class="hr-soft">
+
+              <div class="row g-2">
+                <div class="col-4">
+                  <label class="form-label text-muted2">% Cumplimiento</label>
+                  <input type="number" min="0" max="100" class="form-control" id="a_cumpl" value="0">
+                </div>
+                <div class="col-4">
+                  <label class="form-label text-muted2">% Técnico</label>
+                  <input type="number" min="0" max="100" class="form-control" id="a_tec" value="0">
+                </div>
+                <div class="col-4">
+                  <label class="form-label text-muted2">% Financiero</label>
+                  <input type="number" min="0" max="100" class="form-control" id="a_fin" value="0">
+                </div>
+              </div>
+
+              <div class="mt-2">
+                <label class="form-label text-muted2">Observaciones de seguimiento</label>
+                <textarea class="form-control" id="a_obs" rows="2" placeholder="Hitos, alertas, pendientes..."></textarea>
+              </div>
+
+              <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-primary" type="submit"><i class="bi bi-save me-1"></i>Guardar</button>
+                <button class="btn btn-outline-light" type="button" id="btnResetAc"><i class="bi bi-x-circle me-1"></i>Limpiar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="card p-3 p-lg-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="h5 mb-0">Tablero de acuerdos</div>
+                <div class="text-muted2">Vista comparativa de indicadores</div>
+              </div>
+              <input class="form-control" id="qAc" placeholder="Buscar por título, responsable, estado..." style="max-width:360px;">
+            </div>
+
+            <hr class="hr-soft">
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Acuerdo</th>
+                    <th>Estado</th>
+                    <th>Meta</th>
+                    <th>Cump.</th>
+                    <th>Téc.</th>
+                    <th>Fin.</th>
+                  </tr>
+                </thead>
+                <tbody id="tbAc"></tbody>
+              </table>
+            </div>
+
+            <div class="text-muted2 small mt-3">
+              *Los porcentajes son demo; luego podemos calcularlos por hitos o evidencias.*
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  const KEY = "acuerdos";
+  const tb = document.getElementById("tbAc");
+  const q = document.getElementById("qAc");
+  document.getElementById("a_fecha").value = todayISO();
+
+  function badgeEstado(e){
+    if(e==="Cumplido") return "text-bg-success";
+    if(e==="En riesgo") return "text-bg-danger";
+    if(e==="En ejecución") return "text-bg-primary";
+    return "text-bg-secondary";
+  }
+
+  // Botones del modal
+  document.addEventListener("click", (ev)=>{
+    if(ev.target.closest("#btnCopiarAc")){
+      if(currentAcuerdoCode) copyText(currentAcuerdoCode);
+    }
+    if(ev.target.closest("#btnMarcarCumplido")){
+      if(!currentAcuerdoCode) return;
+      const data = store.get(KEY, []);
+      const idx = data.findIndex(x=>x.codigo === currentAcuerdoCode);
+      if(idx >= 0){
+        data[idx].estado = "Cumplido";
+        data[idx].cumpl = 100;
+        data[idx].tec = 100;
+        data[idx].fin = 100;
+        data[idx].obs = (data[idx].obs ? data[idx].obs + "\n" : "") + "Actualizado desde modal (demo).";
+        store.set(KEY, data);
+        showToast("✅ Acuerdo marcado como cumplido (demo)", "success");
+        render();
+        // Actualiza el modal en pantalla
+        openAcuerdoModal(data[idx]);
+      }
+    }
+  });
+
+
+
+  function render(){
+    const data = store.get(KEY, []);
+    const qq = (q.value||"").toLowerCase().trim();
+    const rows = data.filter(a=>{
+      const hay = `${a.codigo} ${a.titulo} ${a.responsable} ${a.estado}`.toLowerCase();
+      return !qq || hay.includes(qq);
+    });
+
+    tb.innerHTML = rows.map(a=>`
+      <tr class="row-click" data-code="${a.codigo}" style="cursor:pointer;">
+        <td><span class="badge text-bg-dark" style="border:1px solid rgba(255,255,255,.18);">${a.codigo}</span></td>
+        <td>
+          <div class="fw-semibold">${a.titulo}</div>
+          <div class="text-muted2 small">Resp: ${a.responsable || "—"} · ${a.fecha_acuerdo}</div>
+        </td>
+        <td><span class="badge ${badgeEstado(a.estado)}">${a.estado}</span></td>
+        <td>${a.fecha_meta}</td>
+        <td><span class="badge text-bg-dark">${a.cumpl}%</span></td>
+        <td><span class="badge text-bg-dark">${a.tec}%</span></td>
+        <td><span class="badge text-bg-dark">${a.fin}%</span></td>
+      </tr>
+    `).join("") || `<tr><td colspan="7" class="text-muted2">Sin acuerdos. Carga demo o crea uno.</td></tr>`;
+  }
+
+  document.getElementById("formAc").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const item = {
+      codigo: store.id("AC"),
+      titulo: byId("a_titulo").value.trim(),
+      descripcion: byId("a_desc").value.trim(),
+      fecha_acuerdo: byId("a_fecha").value,
+      fecha_meta: byId("a_meta").value,
+      responsable: byId("a_resp").value.trim(),
+      estado: byId("a_estado").value,
+      cumpl: clampPct(byId("a_cumpl").value),
+      tec: clampPct(byId("a_tec").value),
+      fin: clampPct(byId("a_fin").value),
+      obs: byId("a_obs").value.trim()
+    };
+    store.push(KEY, item);
+    showToast("✅ Acuerdo guardado (demo)", "success");
+    e.target.reset();
+    byId("a_fecha").value = todayISO();
+    render();
+  });
+
+  document.getElementById("btnDemoAc").addEventListener("click", ()=>{
+    const t = todayISO();
+    store.set(KEY, [
+      {codigo:"AC-FA12B-11223", titulo:"Definir lineamientos de acciones urgentes", descripcion:"Definir protocolo mínimo: recepción, verificación, articulación y seguimiento.", fecha_acuerdo: t, fecha_meta: new Date(Date.now()+14*86400000).toISOString().slice(0,10), responsable:"Secretaría Técnica", estado:"En ejecución", cumpl:40, tec:55, fin:15, obs:"Pendiente versión final y socialización." },
+      {codigo:"AC-BC34D-22334", titulo:"Implementar módulo documental (biblioteca)", descripcion:"Diseñar categorías, metadatos y flujo de carga de documentos.", fecha_acuerdo: t, fecha_meta: new Date(Date.now()+30*86400000).toISOString().slice(0,10), responsable:"Equipo TIC", estado:"Planeado", cumpl:10, tec:10, fin:0, obs:"Definir estructura de índices y permisos." },
+      {codigo:"AC-ZZ11A-99887", titulo:"Ruta de articulación interinstitucional", descripcion:"Definir canales y tiempos de respuesta con entidades clave para casos urgentes.", fecha_acuerdo: t, fecha_meta: new Date(Date.now()+7*86400000).toISOString().slice(0,10), responsable:"Plenaria", estado:"En riesgo", cumpl:20, tec:25, fin:5, obs:"Falta concertar responsables externos." },
+      {codigo:"AC-OK09Q-55331", titulo:"Cierre de compromisos del trimestre", descripcion:"Validación y cierre de compromisos anteriores con evidencias.", fecha_acuerdo: t, fecha_meta: t, responsable:"Secretaría Técnica", estado:"Cumplido", cumpl:100, tec:100, fin:100, obs:"Evidencias cargadas en biblioteca (DOC-3)." }
+    ]);
+    showToast("✅ Demo cargada", "success");
+    render();
+  });
+
+  document.getElementById("btnResetAc").addEventListener("click", ()=>{
+    document.getElementById("formAc").reset();
+    byId("a_fecha").value = todayISO();
+  });
+
+  q.addEventListener("input", render);
+  function byId(id){ return document.getElementById(id); }
+  function clampPct(v){ v = Number(v||0); if(v<0) v=0; if(v>100) v=100; return v; }
+
+  // --- Offcanvas detalle (alternativa robusta a modal) ---
+  let currentAcuerdoCode = null;
+  const ocEl = document.getElementById("offcanvasAcuerdo");
+  const oc = ocEl ? new bootstrap.Offcanvas(ocEl) : null;
+
+  function openAcuerdoOffcanvas(a){
+    if(!oc) return;
+    currentAcuerdoCode = a.codigo || null;
+
+    byId("offcanvasAcuerdoLabel").textContent = a.titulo || "Detalle de acuerdo";
+    byId("ocAc_sub").textContent = `Resp: ${a.responsable || "—"} · Meta: ${a.fecha_meta || "—"}`;
+
+    byId("ocAc_codigo").textContent = a.codigo || "—";
+    byId("ocAc_resp").textContent = a.responsable || "—";
+    byId("ocAc_estado").innerHTML = `<span class="badge ${badgeEstado(a.estado)}">${a.estado || "—"}</span>`;
+    byId("ocAc_fa").textContent = a.fecha_acuerdo || "—";
+    byId("ocAc_fm").textContent = a.fecha_meta || "—";
+    byId("ocAc_cumpl").textContent = (a.cumpl ?? 0) + "%";
+    byId("ocAc_tec").textContent = (a.tec ?? 0) + "%";
+    byId("ocAc_fin").textContent = (a.fin ?? 0) + "%";
+    byId("ocAc_desc").textContent = a.descripcion || "—";
+    byId("ocAc_obs").textContent = a.obs || "—";
+
+    oc.show();
+  }
+
+  async function copyText(txt){
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    showToast("📋 Copiado al portapapeles", "success");
+  }
+
+  document.addEventListener("click", (ev)=>{
+    const tr = ev.target.closest("tr.row-click");
+    if(tr){
+      const code = tr.getAttribute("data-code");
+      const data = store.get(KEY, []);
+      const item = data.find(x=>x.codigo === code);
+      if(item) openAcuerdoOffcanvas(item);
+      return;
+    }
+    if(ev.target.closest("#ocAc_copy")){
+      if(currentAcuerdoCode) copyText(currentAcuerdoCode);
+      return;
+    }
+    if(ev.target.closest("#ocAc_done")){
+      if(!currentAcuerdoCode) return;
+      const data = store.get(KEY, []);
+      const idx = data.findIndex(x=>x.codigo === currentAcuerdoCode);
+      if(idx>=0){
+        data[idx].estado="Cumplido";
+        data[idx].cumpl=100; data[idx].tec=100; data[idx].fin=100;
+        data[idx].obs=(data[idx].obs?data[idx].obs+"\n":"")+"Actualizado desde panel (demo).";
+        store.set(KEY, data);
+        render();
+        openAcuerdoOffcanvas(data[idx]);
+        showToast("✅ Actualizado", "success");
+      }
+    }
+  });
+
+  render();
+</script>
+
+<!-- Modal detalle acuerdo -->
+<div class="modal fade" id="modalAcuerdo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="h5 mb-0" id="mAc_titulo">Detalle de acuerdo</div>
+          <div class="text-muted2 small" id="mAc_sub">—</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="p-3 rounded-4" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+              <div class="text-muted2 small">Código</div>
+              <div class="fw-semibold" id="mAc_codigo">—</div>
+              <div class="text-muted2 small mt-2">Responsable</div>
+              <div class="fw-semibold" id="mAc_resp">—</div>
+              <div class="text-muted2 small mt-2">Estado</div>
+              <div id="mAc_estado">—</div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="p-3 rounded-4" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+              <div class="text-muted2 small">Fecha acuerdo</div>
+              <div class="fw-semibold" id="mAc_fa">—</div>
+              <div class="text-muted2 small mt-2">Fecha meta</div>
+              <div class="fw-semibold" id="mAc_fm">—</div>
+              <hr class="hr-soft">
+              <div class="row g-2">
+                <div class="col-4">
+                  <div class="text-muted2 small">% Cump.</div>
+                  <div class="fw-semibold" id="mAc_cumpl">—</div>
+                </div>
+                <div class="col-4">
+                  <div class="text-muted2 small">% Téc.</div>
+                  <div class="fw-semibold" id="mAc_tec">—</div>
+                </div>
+                <div class="col-4">
+                  <div class="text-muted2 small">% Fin.</div>
+                  <div class="fw-semibold" id="mAc_fin">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="p-3 rounded-4" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+              <div class="text-muted2 small">Descripción / compromiso</div>
+              <div id="mAc_desc" style="white-space:pre-wrap;">—</div>
+              <hr class="hr-soft">
+              <div class="text-muted2 small">Observaciones de seguimiento</div>
+              <div id="mAc_obs" style="white-space:pre-wrap;">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-light" id="btnCopiarAc"><i class="bi bi-clipboard me-1"></i>Copiar código</button>
+        <button class="btn btn-primary" id="btnMarcarCumplido"><i class="bi bi-check2-circle me-1"></i>Marcar como cumplido (demo)</button>
+        <button class="btn btn-outline-light" data-bs-dismiss="modal"><i class="bi bi-x-circle me-1"></i>Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Offcanvas detalle acuerdo (alternativa a modal) -->
+<div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasAcuerdo" aria-labelledby="offcanvasAcuerdoLabel">
+  <div class="offcanvas-header">
+    <div>
+      <div class="h5 mb-0" id="offcanvasAcuerdoLabel">Detalle de acuerdo</div>
+      <div class="text-muted2 small" id="ocAc_sub">—</div>
+    </div>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="p-3 rounded-4 mb-3" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+      <div class="text-muted2 small">Código</div>
+      <div class="fw-semibold" id="ocAc_codigo">—</div>
+      <div class="text-muted2 small mt-2">Responsable</div>
+      <div class="fw-semibold" id="ocAc_resp">—</div>
+      <div class="text-muted2 small mt-2">Estado</div>
+      <div id="ocAc_estado">—</div>
+    </div>
+
+    <div class="p-3 rounded-4 mb-3" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+      <div class="row g-2">
+        <div class="col-6">
+          <div class="text-muted2 small">Fecha acuerdo</div>
+          <div class="fw-semibold" id="ocAc_fa">—</div>
+        </div>
+        <div class="col-6">
+          <div class="text-muted2 small">Fecha meta</div>
+          <div class="fw-semibold" id="ocAc_fm">—</div>
+        </div>
+      </div>
+      <hr class="hr-soft">
+      <div class="row g-2">
+        <div class="col-4"><div class="text-muted2 small">% Cump.</div><div class="fw-semibold" id="ocAc_cumpl">—</div></div>
+        <div class="col-4"><div class="text-muted2 small">% Téc.</div><div class="fw-semibold" id="ocAc_tec">—</div></div>
+        <div class="col-4"><div class="text-muted2 small">% Fin.</div><div class="fw-semibold" id="ocAc_fin">—</div></div>
+      </div>
+    </div>
+
+    <div class="p-3 rounded-4" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+      <div class="text-muted2 small">Descripción / compromiso</div>
+      <div id="ocAc_desc" style="white-space:pre-wrap;">—</div>
+      <hr class="hr-soft">
+      <div class="text-muted2 small">Observaciones</div>
+      <div id="ocAc_obs" style="white-space:pre-wrap;">—</div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-outline-light flex-grow-1" id="ocAc_copy"><i class="bi bi-clipboard me-1"></i>Copiar código</button>
+      <button class="btn btn-primary flex-grow-1" id="ocAc_done"><i class="bi bi-check2-circle me-1"></i>Cumplido</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

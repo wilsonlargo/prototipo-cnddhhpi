@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documental | Prototipo</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="d-flex flex-lg-row flex-column" style="min-height:100vh;">
+  <aside class="sidebar p-3">
+    <div class="mb-3 brand-mark">
+      <img src="assets/logo.png" alt="Logo Comisión DDHH">
+      <div class="brand-title">
+        <div class="t1">Comisión de DDHH</div>
+        <div class="t2 text-muted2">Pueblos Indígenas · Prototipo</div>
+      </div>
+    </div>
+    <nav class="nav nav-pills flex-column gap-1">
+      <a class="nav-link" href="index.html"><i class="bi bi-house me-2"></i>Inicio</a>
+            <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Tablero de control</a>
+      <a class="nav-link" href="acciones_urgentes.html"><i class="bi bi-lightning-charge me-2"></i>Acciones urgentes</a>
+      <a class="nav-link" href="acuerdos.html"><i class="bi bi-journal-check me-2"></i>Seguimiento a acuerdos</a>
+      <a class="nav-link active" href="documental.html"><i class="bi bi-archive me-2"></i>Módulo documental</a>
+      <a class="nav-link" href="territorializacion.html"><i class="bi bi-geo-alt me-2"></i>Territorialización (SIG)</a>
+    </nav>
+  </aside>
+
+  <main class="flex-grow-1">
+    <div class="topbar px-3 py-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <span class="badge badge-soft rounded-pill px-3 py-2"><i class="bi bi-archive me-1"></i>Biblioteca</span>
+          <span class="text-muted2 ms-2">Documentos + categorías + referencias cruzadas</span>
+        </div>
+        <button class="btn btn-primary" id="btnDemoDoc"><i class="bi bi-database me-1"></i>Cargar demo</button>
+      </div>
+    </div>
+
+    <div class="container-fluid p-3 p-lg-4">
+      <div class="row g-3">
+        <div class="col-12 col-lg-5">
+          <div class="card p-3 p-lg-4">
+            <div class="h5 mb-0">Registrar documento (demo)</div>
+            <div class="text-muted2">Metadatos para búsqueda e índices</div>
+            <hr class="hr-soft">
+
+            <form id="formDoc">
+              <div class="mb-2">
+                <label class="form-label text-muted2">Título</label>
+                <input class="form-control" id="d_titulo" required placeholder="Ej: Acta sesión ordinaria No. 03">
+              </div>
+
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label text-muted2">Categoría</label>
+                  <select class="form-select" id="d_cat">
+                    <option>Actas</option>
+                    <option>Acuerdos</option>
+                    <option>Informes</option>
+                    <option>Lineamientos</option>
+                    <option>Correspondencia</option>
+                    <option>Soportes financieros</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label text-muted2">Fecha</label>
+                  <input type="date" class="form-control" id="d_fecha" required>
+                </div>
+              </div>
+
+              <div class="row g-2 mt-0">
+                <div class="col-6">
+                  <label class="form-label text-muted2">Autor / instancia</label>
+                  <input class="form-control" id="d_autor" placeholder="Ej: Secretaría Técnica">
+                </div>
+                <div class="col-6">
+                  <label class="form-label text-muted2">Código / radicado</label>
+                  <input class="form-control" id="d_cod" placeholder="Ej: CNDDHH-2026-001">
+                </div>
+              </div>
+
+              <div class="mt-2">
+                <label class="form-label text-muted2">Etiquetas (tags)</label>
+                <input class="form-control" id="d_tags" placeholder="Ej: SIG, Nariño, acciones urgentes, presupuesto">
+                <div class="text-muted2 small mt-1">Separar por comas. Sirven como “referencias cruzadas”.</div>
+              </div>
+
+              <div class="mt-2">
+                <label class="form-label text-muted2">Referencia cruzada (IDs)</label>
+                <input class="form-control" id="d_refs" placeholder="Ej: AU-XXXX, AC-YYYY">
+                <div class="text-muted2 small mt-1">IDs de Acciones urgentes o Acuerdos asociados (demo).</div>
+              </div>
+
+              <div class="mt-2">
+                <label class="form-label text-muted2">Enlace/ubicación (demo)</label>
+                <input class="form-control" id="d_url" placeholder="Ej: drive://... o ruta local">
+              </div>
+
+              <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-primary" type="submit"><i class="bi bi-save me-1"></i>Guardar</button>
+                <button class="btn btn-outline-light" type="button" id="btnResetDoc"><i class="bi bi-x-circle me-1"></i>Limpiar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="card p-3 p-lg-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="h5 mb-0">Biblioteca</div>
+                <div class="text-muted2">Búsqueda por índices: categoría, tags, autor, código</div>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <select class="form-select" id="fCat" style="min-width:180px;">
+                  <option value="">Categoría (todas)</option>
+                </select>
+                <input class="form-control" id="qDoc" placeholder="Buscar..." style="max-width:280px;">
+              </div>
+            </div>
+
+            <hr class="hr-soft">
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Documento</th>
+                    <th>Categoría</th>
+                    <th>Tags</th>
+                    <th>Refs</th>
+                  </tr>
+                </thead>
+                <tbody id="tbDoc"></tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  const KEY = "docs";
+  const tb = document.getElementById("tbDoc");
+  const q = document.getElementById("qDoc");
+  const fCat = document.getElementById("fCat");
+
+  document.getElementById("d_fecha").value = todayISO();
+
+  function uniq(arr){ return [...new Set(arr)].filter(Boolean).sort(); }
+
+  function fillCats(){
+    const data = store.get(KEY, []);
+    const cats = uniq(data.map(d=>d.categoria));
+    fCat.innerHTML = `<option value="">Categoría (todas)</option>` +
+      cats.map(c=>`<option value="${c}">${c}</option>`).join("");
+  }
+
+
+  document.addEventListener("click", (ev)=>{
+    const tr = ev.target.closest("tr.row-click");
+    if(!tr) return;
+    const id = tr.getAttribute("data-id");
+    const data = store.get(KEY, []);
+    const item = data.find(x=>String(x.id) === String(id));
+    if(item) openDocModal(item);
+  });
+
+  function render(){
+    const data = store.get(KEY, []);
+    const qq = (q.value||"").toLowerCase().trim();
+    const cat = fCat.value;
+
+    const rows = data.filter(d=>{
+      const hay = `${d.titulo} ${d.categoria} ${d.fecha} ${d.autor} ${d.codigo} ${(d.tags||[]).join(" ")} ${(d.refs||[]).join(" ")}`.toLowerCase();
+      return (!cat || d.categoria===cat) && (!qq || hay.includes(qq));
+    });
+
+    tb.innerHTML = rows.map(d=>`
+      <tr class="row-click" data-id="${d.id}" style="cursor:pointer;">
+        <td><span class="badge text-bg-dark" style="border:1px solid rgba(255,255,255,.18);">${d.codigo || d.id}</span></td>
+        <td>
+          <div class="fw-semibold">${d.titulo}</div>
+          <div class="text-muted2 small">${d.fecha} · ${d.autor || "—"} · ${d.url ? d.url : "sin enlace"}</div>
+        </td>
+        <td>${d.categoria}</td>
+        <td>${(d.tags||[]).slice(0,4).map(t=>`<span class="badge text-bg-secondary me-1">${t}</span>`).join("")}</td>
+        <td>${(d.refs||[]).slice(0,4).map(r=>`<span class="badge text-bg-primary me-1">${r}</span>`).join("")}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="5" class="text-muted2">Sin documentos. Carga demo o registra uno.</td></tr>`;
+  }
+
+  document.getElementById("formDoc").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const tags = byId("d_tags").value.split(",").map(s=>s.trim()).filter(Boolean);
+    const refs = byId("d_refs").value.split(",").map(s=>s.trim()).filter(Boolean);
+
+    const item = {
+      id: store.id("DOC"),
+      titulo: byId("d_titulo").value.trim(),
+      categoria: byId("d_cat").value,
+      fecha: byId("d_fecha").value,
+      autor: byId("d_autor").value.trim(),
+      codigo: byId("d_cod").value.trim(),
+      tags, refs,
+      url: byId("d_url").value.trim()
+    };
+
+    store.push(KEY, item);
+    showToast("✅ Documento guardado (demo)", "success");
+    e.target.reset();
+    byId("d_fecha").value = todayISO();
+    fillCats();
+    render();
+  });
+
+  document.getElementById("btnDemoDoc").addEventListener("click", ()=>{
+    const t = todayISO();
+    store.set(KEY, [
+      {id:"DOC-1", titulo:"Acta sesión 03", categoria:"Actas", fecha: t, autor:"Secretaría Técnica", codigo:"CNDDHH-2026-003", tags:["sesión","SIG","Nariño"], refs:["AC-FA12B-11223"], url:"drive://acta03" },
+      {id:"DOC-2", titulo:"Lineamiento acciones urgentes", categoria:"Lineamientos", fecha: t, autor:"Equipo DDHH", codigo:"CNDDHH-LIN-01", tags:["acciones urgentes","procedimiento"], refs:["AU-CD34E-23456"], url:"drive://lineamiento-au" },
+      {id:"DOC-3", titulo:"Informe de seguimiento financiero", categoria:"Soportes financieros", fecha: t, autor:"Equipo administrativo", codigo:"CNDDHH-FIN-02", tags:["financiero","ejecución"], refs:["AC-OK09Q-55331"], url:"drive://fin-02" },
+      {id:"DOC-4", titulo:"Comunicación interinstitucional (borrador)", categoria:"Correspondencia", fecha: t, autor:"Secretaría Técnica", codigo:"CNDDHH-COR-07", tags:["articulación","entidades"], refs:["AC-ZZ11A-99887"], url:"drive://cor-07" }
+    ]);
+    showToast("✅ Demo cargada", "success");
+    fillCats();
+    render();
+  });
+
+  document.getElementById("btnResetDoc").addEventListener("click", ()=>{
+    document.getElementById("formDoc").reset();
+    byId("d_fecha").value = todayISO();
+  });
+
+  q.addEventListener("input", render);
+  fCat.addEventListener("change", render);
+  function byId(id){ return document.getElementById(id); }
+
+
+  // Click en tag para filtrar (demo)
+  function clickTagFilter(tag){
+    q.value = tag;
+    render();
+    showToast("🔎 Filtrando por tag: " + tag, "info");
+  }
+
+  document.addEventListener("click", (ev)=>{
+    const b = ev.target.closest("span.badge.text-bg-secondary");
+    if(b && b.textContent){
+      clickTagFilter(b.textContent.trim());
+    }
+  });
+
+
+  // --- Offcanvas detalle (robusto) ---
+  let currentDocCodigo = null;
+  let currentDocRefs = [];
+  const ocDocEl = document.getElementById("offcanvasDoc");
+  const ocDoc = ocDocEl ? new bootstrap.Offcanvas(ocDocEl) : null;
+
+  function badgeList(arr, cls){
+    if(!arr || !arr.length) return "—";
+    return arr.map(x=>`<span class="badge ${cls} me-1 mb-1">${x}</span>`).join("");
+  }
+
+  function openDocOffcanvas(d){
+    if(!ocDoc) return;
+    currentDocCodigo = d.codigo || d.id || null;
+    currentDocRefs = d.refs || [];
+
+    byId("offcanvasDocLabel").textContent = d.titulo || "Detalle de documento";
+    byId("ocDoc_sub").textContent = `${d.categoria || "—"} · ${d.fecha || "—"}`;
+
+    byId("ocDoc_codigo").textContent = d.codigo || d.id || "—";
+    byId("ocDoc_cat").textContent = d.categoria || "—";
+    byId("ocDoc_fecha").textContent = d.fecha || "—";
+    byId("ocDoc_autor").textContent = d.autor || "—";
+
+    byId("ocDoc_url").textContent = d.url || "—";
+    byId("ocDoc_tags").innerHTML = badgeList(d.tags, "text-bg-secondary");
+    byId("ocDoc_refs").innerHTML = badgeList(d.refs, "text-bg-primary");
+
+    ocDoc.show();
+  }
+
+  async function copyText(txt){
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    showToast("📋 Copiado", "success");
+  }
+
+  document.addEventListener("click", (ev)=>{
+    const tr = ev.target.closest("tr.row-click");
+    if(tr){
+      const id = tr.getAttribute("data-id");
+      const data = store.get(KEY, []);
+      const item = data.find(x=>String(x.id)===String(id));
+      if(item) openDocOffcanvas(item);
+      return;
+    }
+    if(ev.target.closest("#ocDoc_copy")){
+      if(currentDocCodigo) copyText(currentDocCodigo);
+      return;
+    }
+    if(ev.target.closest("#ocDoc_filter")){
+      if(!currentDocRefs || !currentDocRefs.length){
+        showToast("ℹ️ Sin referencias", "info");
+        return;
+      }
+      q.value = currentDocRefs.join(" ");
+      render();
+      showToast("🔎 Filtrado por refs", "info");
+    }
+  });
+
+  fillCats();
+  render();
+</script>
+
+<!-- Modal detalle documento -->
+<div class="modal fade" id="modalDoc" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="h5 mb-0" id="mDoc_titulo">Detalle de documento</div>
+          <div class="text-muted2 small" id="mDoc_sub">—</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="p-3 rounded-4" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+              <div class="text-muted2 small">Código / radicado</div>
+              <div class="fw-semibold" id="mDoc_codigo">—</div>
+              <div class="text-muted2 small mt-2">Categoría</div>
+              <div class="fw-semibold" id="mDoc_cat">—</div>
+              <div class="text-muted2 small mt-2">Fecha</div>
+              <div class="fw-semibold" id="mDoc_fecha">—</div>
+              <div class="text-muted2 small mt-2">Autor / instancia</div>
+              <div class="fw-semibold" id="mDoc_autor">—</div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="p-3 rounded-4" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+              <div class="text-muted2 small">Enlace / ubicación</div>
+              <div id="mDoc_url">—</div>
+              <hr class="hr-soft">
+              <div class="text-muted2 small">Tags</div>
+              <div id="mDoc_tags">—</div>
+              <div class="text-muted2 small mt-2">Referencias cruzadas</div>
+              <div id="mDoc_refs">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-light" id="btnCopiarDoc"><i class="bi bi-clipboard me-1"></i>Copiar código</button>
+        <button class="btn btn-primary" id="btnVerRefs"><i class="bi bi-diagram-3 me-1"></i>Ver referencias (demo)</button>
+        <button class="btn btn-outline-light" data-bs-dismiss="modal"><i class="bi bi-x-circle me-1"></i>Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Offcanvas detalle documento -->
+<div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDoc" aria-labelledby="offcanvasDocLabel">
+  <div class="offcanvas-header">
+    <div>
+      <div class="h5 mb-0" id="offcanvasDocLabel">Detalle de documento</div>
+      <div class="text-muted2 small" id="ocDoc_sub">—</div>
+    </div>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="p-3 rounded-4 mb-3" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+      <div class="text-muted2 small">Código / radicado</div>
+      <div class="fw-semibold" id="ocDoc_codigo">—</div>
+      <div class="text-muted2 small mt-2">Categoría</div>
+      <div class="fw-semibold" id="ocDoc_cat">—</div>
+      <div class="text-muted2 small mt-2">Fecha</div>
+      <div class="fw-semibold" id="ocDoc_fecha">—</div>
+      <div class="text-muted2 small mt-2">Autor</div>
+      <div class="fw-semibold" id="ocDoc_autor">—</div>
+    </div>
+
+    <div class="p-3 rounded-4 mb-3" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+      <div class="text-muted2 small">Enlace / ubicación</div>
+      <div id="ocDoc_url">—</div>
+      <hr class="hr-soft">
+      <div class="text-muted2 small">Tags</div>
+      <div id="ocDoc_tags">—</div>
+      <div class="text-muted2 small mt-2">Referencias cruzadas</div>
+      <div id="ocDoc_refs">—</div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-light flex-grow-1" id="ocDoc_copy"><i class="bi bi-clipboard me-1"></i>Copiar código</button>
+      <button class="btn btn-primary flex-grow-1" id="ocDoc_filter"><i class="bi bi-funnel me-1"></i>Filtrar por refs</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+:root{
+  --bg: #0b1220;
+  --card: #0f1a2d;
+  --muted: rgba(255,255,255,.72);
+  --border: rgba(255,255,255,.12);
+}
+body{ background: var(--bg); color:#fff; }
+.card{ background: var(--card); border:1px solid var(--border); border-radius: 1rem; }
+.text-muted2{ color: var(--muted) !important; }
+.hr-soft{ border-color: var(--border); }
+.form-control,.form-select{
+  background: rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  color:#fff;
+}
+.form-control::placeholder{ color: rgba(255,255,255,.45); }
+.form-control:focus,.form-select:focus{
+  border-color: rgba(13,110,253,.55);
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+}
+.badge-soft{
+  background: rgba(13,110,253,.16);
+  border: 1px solid rgba(13,110,253,.30);
+  color: rgba(255,255,255,.90);
+}
+.sidebar{
+  width: 280px;
+  background:#09101d;
+  border-right:1px solid var(--border);
+}
+.nav-link{ color: rgba(255,255,255,.78); border-radius:.6rem; padding:.55rem .75rem; }
+.nav-link:hover{ background: rgba(255,255,255,.06); color:#fff; }
+.nav-link.active{ background: rgba(13,110,253,.18); border:1px solid rgba(13,110,253,.35); color:#fff; }
+.topbar{ background: rgba(255,255,255,.03); border-bottom:1px solid var(--border); backdrop-filter: blur(8px); }
+
+
+/* --------- Fix contraste global (títulos y textos) --------- */
+h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6{ color:#fff; }
+
+/* --------- Fix selects en tema oscuro (opciones desplegable) --------- */
+/* Nota: el estilo de <option> depende del navegador, pero esto mejora en la mayoría */
+.form-select{
+  color:#fff;
+  background-color: rgba(255,255,255,.04);
+}
+.form-select option{
+  background-color: #0f1a2d;
+  color: #ffffff;
+}
+
+/* --------- Fix contraste switches --------- */
+.form-check-label{
+  color: rgba(255,255,255,.85);
+  cursor: pointer;
+}
+.form-check-input:checked + .form-check-label{
+  color: #ffffff;
+  font-weight: 500;
+}
+.form-check-input{ cursor: pointer; }
+
+
+/* =========================================================
+   Contraste automático (oscuro -> texto claro, claro -> oscuro)
+   ========================================================= */
+
+/* Por defecto (tema oscuro) */
+body, .card, .sidebar, .topbar { color: #fff; }
+
+/* Textos atenuados, pero legibles */
+.text-muted, .text-secondary, .text-muted2 { color: rgba(255,255,255,.78) !important; }
+
+/* Elementos con fondo claro: texto oscuro */
+.bg-light, .bg-white, .table, .table thead, .table tbody, .modal-content {
+  color: #0b1220 !important;
+}
+
+/* Tablas en modo oscuro (si no tienen bg claro explícito) */
+.table { color: rgba(255,255,255,.88); }
+.table thead th { color: rgba(255,255,255,.88); border-color: rgba(255,255,255,.12); }
+.table tbody td { border-color: rgba(255,255,255,.10); }
+
+/* Modal en tema oscuro (forzado) */
+.modal-content{
+  background: #0f1a2d;
+  border: 1px solid rgba(255,255,255,.12);
+  color: #fff !important;
+}
+.modal-header, .modal-footer{ border-color: rgba(255,255,255,.12); }
+.modal .text-muted, .modal .text-secondary, .modal .text-muted2{ color: rgba(255,255,255,.78) !important; }
+
+/* Inputs dentro de contenedores claros */
+.bg-light .form-control, .bg-light .form-select, .bg-white .form-control, .bg-white .form-select{
+  color:#0b1220;
+  background:#fff;
+  border-color: rgba(0,0,0,.15);
+}
+
+/* Links */
+a{ color: rgba(255,255,255,.92); }
+.bg-light a, .bg-white a{ color:#0b1220; }
+
+
+/* =========================================================
+   Identidad visual (Comisión DDHH Pueblos Indígenas) - demo
+   ========================================================= */
+:root{
+  --brand-purple: #8E2DE2;
+  --brand-purple-2:#A100FF;
+  --brand-yellow: #FFC107;
+  --brand-blue:   #1E88E5;
+  --brand-green:  #00C853;
+
+  /* Bootstrap theme override */
+  --bs-primary: var(--brand-purple);
+  --bs-link-color: rgba(255,255,255,.92);
+}
+
+.btn-primary{ background-color: var(--brand-purple); border-color: rgba(255,255,255,.12); }
+.btn-primary:hover{ filter: brightness(1.05); }
+.badge-soft{
+  background: rgba(142,45,226,.18);
+  border: 1px solid rgba(142,45,226,.35);
+}
+.topbar{
+  background: linear-gradient(90deg, rgba(142,45,226,.18), rgba(255,193,7,.10));
+}
+.brand-mark{
+  display:flex; gap:10px; align-items:center;
+}
+.brand-mark img{
+  width: 44px; height: 44px; object-fit: contain;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  padding: 6px;
+}
+.brand-title{
+  line-height:1.05;
+}
+.brand-title .t1{ font-weight:700; }
+.brand-title .t2{ font-size:12px; opacity:.8; }
+
+
+/* =========================================================
+   Fix tablas y listas en tema oscuro (evita fondos blancos)
+   ========================================================= */
+.table{
+  --bs-table-bg: transparent;
+  --bs-table-color: rgba(255,255,255,.88);
+  --bs-table-striped-color: rgba(255,255,255,.9);
+  --bs-table-striped-bg: rgba(255,255,255,.03);
+  --bs-table-hover-color: rgba(255,255,255,.95);
+  --bs-table-hover-bg: rgba(255,255,255,.04);
+  color: var(--bs-table-color) !important;
+  background: transparent !important;
+}
+.table thead th{
+  background: rgba(255,255,255,.03) !important;
+  color: rgba(255,255,255,.88) !important;
+  border-bottom-color: rgba(255,255,255,.14) !important;
+}
+.table tbody td{
+  background: transparent !important;
+}
+
+/* Inputs en oscuro */
+.form-control, .form-select{
+  background-color: rgba(255,255,255,.04) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+.form-control::placeholder{ color: rgba(255,255,255,.45) !important; }
+.form-select option{
+  background-color: #0f1a2d !important;
+  color: #fff !important;
+}
+
+/* Quita regla previa que oscurecía tablas por contraste */
+
+/* Override seguridad */
+.bg-light .table, .bg-white .table{ color:#0b1220 !important; }

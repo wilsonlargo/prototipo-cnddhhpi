@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Territorialización | Prototipo</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    #map{ height: 520px; border-radius: 1rem; border: 1px solid rgba(255,255,255,.12); }
+    .legend{
+      background: rgba(15,26,45,.92);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+      color: rgba(255,255,255,.9);
+      font-size: 13px;
+      line-height: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      backdrop-filter: blur(8px);
+    }
+    .legend .row{ display:flex; align-items:center; gap:8px; margin:4px 0; }
+    .swatch{ width:14px; height:14px; border-radius:4px; border:1px solid rgba(255,255,255,.18); }
+  </style>
+</head>
+
+<body>
+<div class="d-flex flex-lg-row flex-column" style="min-height:100vh;">
+  <aside class="sidebar p-3">
+    <div class="mb-3 brand-mark">
+      <img src="assets/logo.png" alt="Logo Comisión DDHH">
+      <div class="brand-title">
+        <div class="t1">Comisión de DDHH</div>
+        <div class="t2 text-muted2">Pueblos Indígenas · Prototipo</div>
+      </div>
+    </div>
+    <nav class="nav nav-pills flex-column gap-1">
+      <a class="nav-link" href="index.html"><i class="bi bi-house me-2"></i>Inicio</a>
+            <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Tablero de control</a>
+      <a class="nav-link" href="acciones_urgentes.html"><i class="bi bi-lightning-charge me-2"></i>Acciones urgentes</a>
+      <a class="nav-link" href="acuerdos.html"><i class="bi bi-journal-check me-2"></i>Seguimiento a acuerdos</a>
+      <a class="nav-link" href="documental.html"><i class="bi bi-archive me-2"></i>Módulo documental</a>
+      <a class="nav-link active" href="territorializacion.html"><i class="bi bi-geo-alt me-2"></i>Territorialización (SIG)</a>
+    </nav>
+
+    <div class="mt-4 p-3 rounded-4" style="border: 1px dashed var(--border);">
+      <div class="small text-muted2">
+        <div class="fw-semibold text-white mb-1">Capas demo</div>
+        - Departamentos (IDR)<br>
+        - Municipios (IDR)<br>
+        - Casos (puntos)<br>
+        <div class="mt-2">Cambia visibilidad con los switches.</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-grow-1">
+    <div class="topbar px-3 py-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <span class="badge badge-soft rounded-pill px-3 py-2"><i class="bi bi-geo-alt me-1"></i>Territorialización</span>
+          <span class="text-muted2 ms-2">Leaflet + capas (deptos/munis/casos) + IDR</span>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-primary" id="btnCargarDemo"><i class="bi bi-database me-1"></i>Cargar demo</button>
+          <button class="btn btn-outline-light" id="btnLimpiarMapa"><i class="bi bi-eraser me-1"></i>Limpiar capas</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid p-3 p-lg-4">
+      <div class="row g-3">
+        <div class="col-12 col-lg-4">
+          <div class="card p-3 p-lg-4">
+            <div class="h5 mb-0">Controles</div>
+            <div class="text-muted2">Mostrar/ocultar capas y escoger IDR</div>
+            <hr class="hr-soft">
+
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="swDept" checked>
+              <label class="form-check-label" for="swDept">Departamentos (IDR)</label>
+            </div>
+
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="swMuni" checked>
+              <label class="form-check-label" for="swMuni">Municipios (IDR)</label>
+            </div>
+
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="swCasos" checked>
+              <label class="form-check-label" for="swCasos">Casos / afectaciones (puntos)</label>
+            </div>
+
+            <div class="p-3 rounded-4" style="border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02);">
+              <div class="fw-semibold mb-2">Indicadores rápidos (demo)</div>
+              <div class="d-flex justify-content-between text-muted2">
+                <span>Casos visibles</span><span id="kpiCasos">0</span>
+              </div>
+              <div class="d-flex justify-content-between text-muted2">
+                <span>Deptos visibles</span><span id="kpiDept">0</span>
+              </div>
+              <div class="d-flex justify-content-between text-muted2">
+                <span>Munis visibles</span><span id="kpiMuni">0</span>
+              </div>
+            </div>
+
+            <div class="text-muted2 small mt-3">
+              <b>Reemplazar capas:</b> cuando me pases tus GeoJSON reales, solo cambiamos las rutas (o pegamos el GeoJSON).
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-8">
+          <div class="card p-3 p-lg-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="h5 mb-0">Mapa SIG</div>
+                <div class="text-muted2">Capas: deptos/munis/casos · Popups · Leyenda IDR</div>
+              </div>
+              <span class="badge text-bg-dark" style="border:1px solid rgba(255,255,255,.18);">Demo listo</span>
+            </div>
+
+            <hr class="hr-soft">
+
+            <div id="map"></div>
+
+            <div class="text-muted2 small mt-3">
+              Si abres los HTML con doble clic, algunos navegadores bloquean <i>fetch</i> por seguridad.
+              Este demo usa <b>fallback embebido</b>, pero también incluye archivos en <code>/data</code> para cuando lo abras con servidor local.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/app.js"></script>
+
+<!-- Leaflet -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script>
+  // ===========================
+  // 1) Estilos IDR (ajustables)
+  // ===========================
+  // Municipios (según tu convención; completé los faltantes para demo)
+  function colorMuni(idr){
+    if (idr >= 20) return "#153c03";
+    if (idr >= 10) return "#010004";
+    if (idr >= 5)  return "#5f2a83";
+    return "#bdbdbd";
+  }
+
+  // Departamentos (reordenado de mayor a menor para evitar saltos)
+  function colorDept(idr){
+    if (idr >= 90) return "black";
+    if (idr >= 80) return "#7a0019";
+    if (idr >= 70) return "#373484";
+    if (idr >= 60) return "#b3001b";
+    if (idr >= 50) return "#61db65";
+    if (idr >= 40) return "#e34a33";
+    if (idr >= 20) return "#fdbb84";
+    if (idr >= 10) return "#2ec0e1";
+    if (idr >= 1)  return "#f0e879";
+    return "white";
+  }
+
+  // ===========================
+  // 2) Datos (fetch + fallback)
+  // ===========================
+  // Intenta cargar desde /data; si falla, usa demo embebido.
+  const FALLBACK = {
+    deptos: {
+      "type":"FeatureCollection",
+      "features":[
+        {"type":"Feature","properties":{"nombre":"Depto Demo A","idr":85},"geometry":{"type":"Polygon","coordinates":[[[-74.4,4.7],[-74.4,5.4],[-73.6,5.4],[-73.6,4.7],[-74.4,4.7]]]}},
+        {"type":"Feature","properties":{"nombre":"Depto Demo B","idr":55},"geometry":{"type":"Polygon","coordinates":[[[-75.3,3.8],[-75.3,4.5],[-74.5,4.5],[-74.5,3.8],[-75.3,3.8]]]}}
+      ]
+    },
+    munis: {
+      "type":"FeatureCollection",
+      "features":[
+        {"type":"Feature","properties":{"nombre":"Muni Demo 1","idr":22,"depto":"Depto Demo A"},"geometry":{"type":"Polygon","coordinates":[[[-74.35,4.75],[-74.35,5.05],[-74.0,5.05],[-74.0,4.75],[-74.35,4.75]]]}},
+        {"type":"Feature","properties":{"nombre":"Muni Demo 2","idr":12,"depto":"Depto Demo A"},"geometry":{"type":"Polygon","coordinates":[[[-73.95,4.75],[-73.95,5.05],[-73.65,5.05],[-73.65,4.75],[-73.95,4.75]]]}},
+        {"type":"Feature","properties":{"nombre":"Muni Demo 3","idr":6,"depto":"Depto Demo B"},"geometry":{"type":"Polygon","coordinates":[[[-75.25,3.85],[-75.25,4.15],[-74.9,4.15],[-74.9,3.85],[-75.25,3.85]]]}},
+        {"type":"Feature","properties":{"nombre":"Muni Demo 4","idr":3,"depto":"Depto Demo B"},"geometry":{"type":"Polygon","coordinates":[[[-74.85,3.85],[-74.85,4.15],[-74.55,4.15],[-74.55,3.85],[-74.85,3.85]]]}}
+      ]
+    },
+    casos: {
+      "type":"FeatureCollection",
+      "features":[
+        {"type":"Feature","properties":{"codigo":"CASO-001","macrotipo":"Amenaza","victimas":12,"municipio":"Muni Demo 1","depto":"Depto Demo A","fecha":"2026-01-12"},"geometry":{"type":"Point","coordinates":[-74.15,4.9]}},
+        {"type":"Feature","properties":{"codigo":"CASO-002","macrotipo":"Confinamiento","victimas":45,"municipio":"Muni Demo 2","depto":"Depto Demo A","fecha":"2026-01-20"},"geometry":{"type":"Point","coordinates":[-73.80,4.9]}},
+        {"type":"Feature","properties":{"codigo":"CASO-003","macrotipo":"Reclutamiento","victimas":3,"municipio":"Muni Demo 3","depto":"Depto Demo B","fecha":"2026-01-27"},"geometry":{"type":"Point","coordinates":[-75.05,4.0]}}
+      ]
+    }
+  };
+
+  async function safeFetchJson(url){
+    try{
+      const r = await fetch(url, { cache: "no-store" });
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return await r.json();
+    }catch(e){
+      return null;
+    }
+  }
+
+  async function loadData(){
+    const deptos = await safeFetchJson("data/departamentos_demo.geojson") || FALLBACK.deptos;
+    const munis  = await safeFetchJson("data/municipios_demo.geojson")    || FALLBACK.munis;
+    const casos  = await safeFetchJson("data/casos_demo.geojson")         || FALLBACK.casos;
+    return { deptos, munis, casos };
+  }
+
+  // ===========================
+  // 3) Mapa + Capas
+  // ===========================
+  const map = L.map("map", { zoomControl: true }).setView([4.6, -74.1], 6);
+
+  const base = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(map);
+
+  let deptLayer = null;
+  let muniLayer = null;
+  let casosLayer = null;
+  let legendCtrl = null;
+
+  function makeLegend(){
+    if(legendCtrl) legendCtrl.remove();
+    legendCtrl = L.control({position:"bottomright"});
+    legendCtrl.onAdd = function(){
+      const div = L.DomUtil.create("div", "legend");
+      div.innerHTML = `
+        <div class="fw-semibold mb-1">Leyenda IDR</div>
+        <div class="text-muted2" style="font-size:12px;">Deptos</div>
+        <div class="row"><span class="swatch" style="background:black"></span><span>≥90</span></div>
+        <div class="row"><span class="swatch" style="background:#7a0019"></span><span>80–89</span></div>
+        <div class="row"><span class="swatch" style="background:#373484"></span><span>70–79</span></div>
+        <div class="row"><span class="swatch" style="background:#b3001b"></span><span>60–69</span></div>
+        <div class="row"><span class="swatch" style="background:#61db65"></span><span>50–59</span></div>
+        <div class="row"><span class="swatch" style="background:#e34a33"></span><span>40–49</span></div>
+        <div class="row"><span class="swatch" style="background:#fdbb84"></span><span>20–39</span></div>
+        <div class="row"><span class="swatch" style="background:#2ec0e1"></span><span>10–19</span></div>
+        <div class="row"><span class="swatch" style="background:#f0e879"></span><span>1–9</span></div>
+        <div class="row"><span class="swatch" style="background:white"></span><span>&lt;1</span></div>
+        <hr style="border-color: rgba(255,255,255,.14); margin: 8px 0;">
+        <div class="text-muted2" style="font-size:12px;">Munis</div>
+        <div class="row"><span class="swatch" style="background:#153c03"></span><span>≥20</span></div>
+        <div class="row"><span class="swatch" style="background:#010004"></span><span>10–19</span></div>
+        <div class="row"><span class="swatch" style="background:#5f2a83"></span><span>5–9</span></div>
+        <div class="row"><span class="swatch" style="background:#bdbdbd"></span><span>&lt;5</span></div>
+      `;
+      return div;
+    };
+    legendCtrl.addTo(map);
+  }
+
+  function refreshKPIs(data){
+    const kDept = (data.deptos?.features || []).length;
+    const kMuni = (data.munis?.features || []).length;
+    const kCasos = (data.casos?.features || []).length;
+    document.getElementById("kpiDept").textContent = kDept;
+    document.getElementById("kpiMuni").textContent = kMuni;
+    document.getElementById("kpiCasos").textContent = kCasos;
+  }
+
+  function buildLayers(data){
+    // Departamentos
+    deptLayer = L.geoJSON(data.deptos, {
+      style: (f)=>({
+        color: "rgba(255,255,255,.35)",
+        weight: 1,
+        fillColor: colorDept(Number(f.properties?.idr ?? 0)),
+        fillOpacity: 0.55
+      }),
+      onEachFeature: (f, layer)=>{
+        const n = f.properties?.nombre ?? "Departamento";
+        const idr = Number(f.properties?.idr ?? 0);
+        layer.bindPopup(`<b>${n}</b><br>IDR: <b>${idr}</b>`);
+      }
+    });
+
+    // Municipios
+    muniLayer = L.geoJSON(data.munis, {
+      style: (f)=>({
+        color: "rgba(255,255,255,.28)",
+        weight: 1,
+        fillColor: colorMuni(Number(f.properties?.idr ?? 0)),
+        fillOpacity: 0.50
+      }),
+      onEachFeature: (f, layer)=>{
+        const n = f.properties?.nombre ?? "Municipio";
+        const d = f.properties?.depto ?? "";
+        const idr = Number(f.properties?.idr ?? 0);
+        layer.bindPopup(`<b>${n}</b>${d ? `<br><span style="opacity:.8">${d}</span>` : ""}<br>IDR: <b>${idr}</b>`);
+      }
+    });
+
+    // Casos (puntos)
+    casosLayer = L.geoJSON(data.casos, {
+      pointToLayer: (f, latlng)=>{
+        return L.circleMarker(latlng, {
+          radius: 7,
+          weight: 1,
+          color: "rgba(255,255,255,.65)",
+          fillColor: "rgba(13,110,253,.95)",
+          fillOpacity: 0.9
+        });
+      },
+      onEachFeature: (f, layer)=>{
+        const p = f.properties || {};
+        layer.bindPopup(`
+          <div style="min-width:220px">
+            <div class="fw-semibold">${p.codigo || "Caso"}</div>
+            <div style="opacity:.85; font-size:13px;">${p.macrotipo || "—"} · Víctimas: ${p.victimas ?? "—"}</div>
+            <hr style="border-color: rgba(255,255,255,.14); margin: 8px 0;">
+            <div style="font-size:13px; opacity:.85;">${p.municipio || "—"} · ${p.depto || ""}</div>
+            <div style="font-size:13px; opacity:.85;">Fecha: ${p.fecha || "—"}</div>
+          </div>
+        `);
+      }
+    });
+
+    // Ajustar vista (usa union simple de bounds)
+    const group = L.featureGroup([deptLayer, muniLayer, casosLayer]);
+    try{ map.fitBounds(group.getBounds().pad(0.2)); }catch(e){}
+  }
+
+  function syncLayerVisibility(){
+    const showDept = document.getElementById("swDept").checked;
+    const showMuni = document.getElementById("swMuni").checked;
+    const showCasos = document.getElementById("swCasos").checked;
+
+    if(deptLayer){
+      if(showDept && !map.hasLayer(deptLayer)) map.addLayer(deptLayer);
+      if(!showDept && map.hasLayer(deptLayer)) map.removeLayer(deptLayer);
+    }
+    if(muniLayer){
+      if(showMuni && !map.hasLayer(muniLayer)) map.addLayer(muniLayer);
+      if(!showMuni && map.hasLayer(muniLayer)) map.removeLayer(muniLayer);
+    }
+    if(casosLayer){
+      if(showCasos && !map.hasLayer(casosLayer)) map.addLayer(casosLayer);
+      if(!showCasos && map.hasLayer(casosLayer)) map.removeLayer(casosLayer);
+    }
+  }
+
+  function clearLayers(){
+    [deptLayer, muniLayer, casosLayer].forEach(l=>{
+      if(l && map.hasLayer(l)) map.removeLayer(l);
+    });
+  }
+
+  async function loadAndRender(){
+    const data = await loadData();
+    refreshKPIs(data);
+    buildLayers(data);
+    makeLegend();
+    syncLayerVisibility();
+    showToast("✅ Capas cargadas (Leaflet)", "success");
+  }
+
+  // UI events
+  ["swDept","swMuni","swCasos"].forEach(id=>{
+    document.getElementById(id).addEventListener("change", syncLayerVisibility);
+  });
+
+  document.getElementById("btnCargarDemo").addEventListener("click", loadAndRender);
+
+  document.getElementById("btnLimpiarMapa").addEventListener("click", ()=>{
+    clearLayers();
+    showToast("🧽 Capas ocultas", "info");
+  });
+
+  // Autocarga inicial
+  loadAndRender();
+</script>
+</body>
+</html>
